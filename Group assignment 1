@@ -1,0 +1,170 @@
+Names:
+NASIIMWE Frank     ID:26652
+AZABE Benine          ID:28291
+Nkaka Ganza Ivo      ID:27904
+
+Report on Database Schema
+1. Overview
+We created a relational database schema designed to manage employee, department, and job-related information. It displays the key tables in the system and their connections through relationships (foreign keys).
+The main tables are:
+DEPARTMENTS
+
+
+EMPLOYEES
+
+
+JOBS
+
+
+JOB_HISTORY
+
+
+The EMPLOYEES table is central to the schema and links with the other tables.
+
+2. Table Descriptions & Relationships
+ DEPARTMENTS
+Stores information about different departments in the organization (e.g., department name, location, manager).
+
+
+Connected to EMPLOYEES because each employee belongs to a department.
+
+
+ JOBS
+Contains job roles (e.g., job title and salary).
+
+
+Linked to EMPLOYEES since each employee has a specific job role.
+
+
+ EMPLOYEES
+The central table in the schema.
+
+
+Stores employee details (ID, first name, last name, job, department, manager, salary, etc.).
+
+
+Relationships:
+
+
+Each employee is assigned to a department.
+
+
+Each employee is assigned a job.
+
+
+Employees may also manage other employees (self-relationship).
+
+
+Appears again in the diagram because employees are connected to both Departments and Job History.
+
+
+ JOB_HISTORY
+Keeps track of employees’ previous job assignments.
+
+
+Includes columns like employee ID, job ID, department ID, start date, and end date.
+
+
+Connected to:
+
+
+EMPLOYEES (to track which employee had the job).
+
+
+DEPARTMENTS (to track where the employee worked).
+
+
+JOBS (to record which role they held).
+
+
+3. How It Works
+When a new employee is added, they are assigned a job from the JOBS table and a department from the DEPARTMENTS table.
+
+
+The EMPLOYEES table stores their current details.
+
+
+If an employee changes jobs or departments, their old record is moved into the JOB_HISTORY table, maintaining a history of their career progression.
+
+
+The schema ensures referential integrity:
+
+
+Every employee must have a valid job and department.
+
+
+Every job history entry must relate to an existing employee, job, and department.
+
+
+
+4. Purpose
+This schema:
+Supports employee management.
+
+
+Tracks department structures and job definitions.
+
+
+Provides a historical record of employee job changes.
+
+
+Enables queries like:
+
+
+“Which employees are in a specific department?”
+
+
+“What is the salary range for a job role?”
+
+
+“What jobs has an employee held in the past?”
+
+
+5. Queries 
+We performed 4 different types of queries, which were:
+
+Inner join
+SELECT employees.employee_id, employees.first_name, departments.department_name
+FROM employees
+INNER JOIN departments
+  ON employees.department_id = departments.department_id;
+For this demonstration query, we used the employees table and the departments table as the references, and the query helps us with is to identify employees who are in the same department 
+
+Left join
+SELECT employees.employee_id, employees.first_name, departments.department_name
+FROM employees
+INNER JOIN departments
+  ON employees.department_id = departments.department_id;
+ 
+As shown by the results, the left join is essentially the same because we used the same parameters for the selection. If we hadn’t, though, the left join is supposed to only display results from the table on the left, which in our case is the employees table. This means that even if employees don’t have a department, they will still be shown.
+
+Right join
+SELECT employees.employee_id, employees.first_name, departments.department_name
+FROM employees
+RIGHT JOIN departments
+  ON employees.department_id = departments.department_id;
+
+Shows all departments, even if they have no employees.
+Unmatched employee values will appear as Null
+
+
+Full join 
+SELECT employees.employee_id, employees.first_name, departments.department_name
+FROM employees
+FULL OUTER JOIN departments
+  ON employees.department_id = departments.department_id;
+
+
+ Shows all employees and all departments.
+If there’s a match → show both.
+
+
+If no match → fill missing side with Null
+
+
+
+
+ 
+
+
+
